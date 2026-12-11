@@ -2,9 +2,11 @@ package com.green.basic.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.servlet.ModelAndView;
 
 import com.green.basic.vo.DataVo;
 
@@ -73,5 +75,20 @@ public class HomeController {
 	    return "nono"; // JSP에서 ${a}, ${b} 로 출력
 	}
 
+	@RequestMapping("/temp6")
+	public ModelAndView temp6(String a, int b) {
+	    ModelAndView mv = new ModelAndView();
+	    mv.addObject("a", a);
+	    mv.addObject("b", b + 3);
+	    mv.setViewName("nono");
+	    return mv;
+	}
+
+	@RequestMapping("/temp7")
+	public String temp7(@ModelAttribute("vo") DataVo vo) {
+	    return "nono"; // JSP에서 ${vo.a}, ${vo.b} 로 출력
+	}
+
+	
 
 }
