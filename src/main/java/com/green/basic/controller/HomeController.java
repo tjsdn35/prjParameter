@@ -6,6 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -147,16 +148,52 @@ public class HomeController {
 		Model model) {		
 
 		System.out.println("a=" + vo.getA());
-		System.out.println("b=" + vo.getB());
+		System.out.println("b=" + 	vo.getB());
 
 		model.addAttribute("a", vo.getA() );
 		model.addAttribute("b", vo.getB() );
-		model.addAttribute("c", "이것도 넘어가나?");
 
 		return "noneModel";   // noneModel.jsp
 
 	}   
+	
+	// /temp8/hello/123
+	// PathVariable : 경로에 data 저장했다 : Get방식
+	@RequestMapping("/temp8/{a}/{b}")
+	public  String   temp8(
+		@PathVariable("a") String  a,
+		@PathVariable("b") int     b
+			) {
+		// @PathVariable("a") 생략하면 에러발생
+		
+		System.out.println("a=" + a);
+		System.out.println("b=" + (b + 3));
+		return "none";
+	}
+	
+	// /temp9/hello/123
+	@RequestMapping("/temp9/{a}/{b}")
+	public  String   temp9(
+			DataVo   vo
+			) {
+		// @PathVariable 생략가능
 
+		System.out.println("a=" + vo.getA());
+		System.out.println("b=" + (vo.getB() + 3));
+		return "none";
+	}
+		
+	// /temp10/hello/123
+	@RequestMapping("/temp10/{a}/{b}")
+	public  String   temp10(
+			@ModelAttribute("vo") DataVo   vo,
+			Model                          model
+			) {
+	
+		System.out.println("a=" + vo.getA() );
+		System.out.println("b=" + vo.getB() );
+		return "noneModel";
+	}
 	
 }
 
