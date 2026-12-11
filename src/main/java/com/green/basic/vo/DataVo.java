@@ -1,19 +1,18 @@
 package com.green.basic.vo;
 
 public class DataVo {
-	// Fields
-	private String 	a;
-	private int    	b;
+	// field
+	private  String   a;
+	private  int      b;
 	
-	// Constructor
-	public DataVo() {}
+	// Construtor
+	public DataVo( ) { }
 	public DataVo(String a, int b) {
-		super();
 		this.a = a;
 		this.b = b;
 	}
 	
-	//Getter/Setter
+	// Getter / Setter
 	public String getA() {
 		return a;
 	}
@@ -32,7 +31,4 @@ public class DataVo {
 	public String toString() {
 		return "DataVo [a=" + a + ", b=" + b + "]";
 	}
-	
-	
-	
 }

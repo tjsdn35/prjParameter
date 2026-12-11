@@ -7,11 +7,16 @@
 <title>Insert title here</title>
 </head>
 <body>
-   <h2>넘겨준 data(Model)</h2>
-   <p>EL(Expression Language) : get 명령을 사용하지 않고 data를 가져온다</p>
-   <p> a : ${ a } </p>
-   <p> b : ${ b } </p>
-   <p> c : ${ c } </p>
-   
+  <h2>넘겨준 data(Model)</h2>
+  <p>EL(Expression Language) : get 명령을 사용하지 않고 data를 가져온다</p>
+  <p> a : ${ a } ( model.getAttribute("a") )   </p>
+  <p> b : ${ b } ( model.getAttribute("b") )   </p>
+  <p> c : ${ c }   </p>
 </body>
 </html>
+
+
+
+
+
+

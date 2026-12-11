@@ -26,11 +26,10 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	
 	// JSP + JSTL 
-   implementation 'org.apache.tomcat.embed:tomcat-embed-jasper' // tomcat jsper
-	implementation 'jakarta.servlet:jakarta.servlet-api'   // jsp servlet-api
-	implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api' // jstl
-	implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl'      // jstl
-	
+	implementation 'org.apache.tomcat.embed:tomcat-embed-jasper'   
+	implementation 'jakarta.servlet:jakarta.servlet-api'           
+	implementation 'jakarta.servlet.jsp.jstl:jakarta.servlet.jsp.jstl-api'  
+	implementation 'org.glassfish.web:jakarta.servlet.jsp.jstl'        
 }
 
 tasks.named('test') {
